@@ -51,6 +51,21 @@
     return;
   }
 
+  // /affiliate ⇒ بوابة المسوقين داخل HashRouter
+  if (path === '/affiliate' || path === '/affiliate/') {
+    window.location.replace('/#/affiliate');
+    return;
+  }
+
+  // /r/<slug> ⇒ رابط إحالة مختصر يحوّل إلى /?ref=<slug>
+  if (path.indexOf('/r/') === 0) {
+    var slug = path.slice(3).replace(/\/+$/, '');
+    if (/^[a-zA-Z0-9][a-zA-Z0-9_-]{1,39}$/.test(slug)) {
+      window.location.replace('/?ref=' + encodeURIComponent(slug.toLowerCase()));
+      return;
+    }
+  }
+
   // أي مسار آخر: 404 صادق. لا تخمين ولا تحويل.
   // ⛔ العنوان أيضاً: ترك «جارٍ التحويل» لصفحة لا تحوّل = وعد كاذب ينتظره
   // المستخدم بلا نهاية. العنوان part من الصدق.
